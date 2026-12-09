@@ -30,13 +30,16 @@ for k = 1:length(dtNear)
 end
 
 xlabel('Number of timesteps, n');
-ylabel('E[X_n] (logarithmic scale)');
+ylabel('E[X_n] (logarithmic scale) x10^{-4}');
 
-title('Expected value of X_n at either end of the boundary');
+title('Expected value of X_n on either side of the boundary');
 
 legend('\Delta t = 1.99', ...
 '\Delta t = 2.01', ...
 'Location', 'northwest');
+
+ax = gca;
+ax.YTickLabel = compose('%.1f', ax.YTick/1e4);
 
 xlim([0 N]);
 grid on;
@@ -44,43 +47,40 @@ box on;
 hold off;
 
 
-% Figure 5
+% Figure 5 and 6
 
 theta = 1;
 c = 0.5;
-
 dtValues = [1.999, 2.000, 2.001];
-
 Nshort = 50;
 Nlong = 2000;
-
 figure(5);
 clf;
+tiledlayout(1,2,'TileSpacing','compact','Padding','compact');
+
+% Figure 5
+
+nexttile;
 hold on;
 
 for k = 1:length(dtValues)
-
     dt = dtValues(k);
     a = 1-theta*dt;
-
     v = zeros(Nshort+1,1);
-
     for n = 1:Nshort
         v(n+1) = a^2*v(n) + c^2*dt;
     end
-
     plot(0:Nshort,v,'LineWidth',1.8);
 
 end
 
 xlabel('Number of timesteps, n');
 ylabel('Expected variance, Var(X_n)');
-title('The variance of X_n for \Delta t values either side of the boundary');
-
+title('Short simulation (N = 50)');
 legend('\Delta t = 1.999', ...
-    '\Delta t = 2.000', ...
-    '\Delta t = 2.001', ...
-    'Location','northwest');
+'\Delta t = 2.000', ...
+'\Delta t = 2.001', ...
+'Location','northwest');
 
 grid on;
 box on;
@@ -89,35 +89,29 @@ hold off;
 
 % Figure 6
 
-figure(6);
-clf;
+nexttile;
 hold on;
 
 for k = 1:length(dtValues)
-
     dt = dtValues(k);
     a = 1-theta*dt;
-
     v = zeros(Nlong+1,1);
-
     for n = 1:Nlong
         v(n+1) = a^2*v(n) + c^2*dt;
     end
-
     semilogy(0:Nlong,v,'LineWidth',1.8);
 
 end
 
 xline(Nshort,'--','End of short simulation');
-
 xlabel('Number of timesteps, n');
 ylabel('Expected variance, Var(X_n) (log scale)');
-title('The variance of X_n for \Delta t values either side of the boundary for a much larger simulation');
+title('Long simulation (N = 2000)');
 
 legend('\Delta t = 1.999', ...
-    '\Delta t = 2.000', ...
-    '\Delta t = 2.001', ...
-    'Location','north');
+'\Delta t = 2.000', ...
+'\Delta t = 2.001', ...
+'Location','north');
 
 grid on;
 box on;
