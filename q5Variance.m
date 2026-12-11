@@ -9,7 +9,7 @@ c = 2; % problem parameters
 T = 100;
 R = 1; Dt = 2^(-8); L = T/Dt; % L EM steps of size Dt = R*dt
 numPaths = 1000; % The number of Brownian increments used
-numXZeros = 8; % The number of starting values
+numXZeros = 4; % The number of starting values
 
 % X_0 in [-2 2]
 Xzeros = linspace(-2,2,numXZeros);
@@ -22,7 +22,19 @@ for Xzero=Xzeros
         Xtemp = Xtemp + Dt*(Xtemp - Xtemp.^3) + c*sqrt(Dt)*randn(1,numPaths);
         XVars(j+1) = var(Xtemp);
     end
-    plot(0:Dt:T,XVars, '--', 'LineWidth',2,'DisplayName', sprintf('X_0 = %.1f',Xzero))
+    plot(0:Dt:T,XVars, '--b', 'LineWidth',2,'DisplayName', sprintf('c = %d',c))
+end
+
+c=4;
+for Xzero=Xzeros
+    Xtemp = Xzero*ones(1,numPaths);
+    XVars = zeros(1,L+1);
+    XVars(1) = Xzero;
+    for j = 1:L
+        Xtemp = Xtemp + Dt*(Xtemp - Xtemp.^3) + c*sqrt(Dt)*randn(1,numPaths);
+        XVars(j+1) = var(Xtemp);
+    end
+    plot(0:Dt:T,XVars, '--r', 'LineWidth',2,'DisplayName', sprintf('c = %d',c))
 end
 
 % % X_0 in [-5 0]
@@ -46,6 +58,7 @@ xlabel('t','FontSize',12)
 ylabel('Var[X]','FontSize',16,'Rotation',0,'HorizontalAlignment','right')
 % title(sprintf('X_0 \\in [-5,5], averaged across %d Brownian paths, c=%g',numPaths, c))
 set(gca, 'FontSize', 36)
-ylim([-0.5 1.5])
+% ylim([-0.5 1.5])
+legend('c = 2', '', '', '', 'c = 4', 'Location', 'southeast')
 grid on
 hold off
