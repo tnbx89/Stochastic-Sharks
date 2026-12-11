@@ -1,4 +1,4 @@
-%EM Euler-Maruyama method on linear SDE
+%EM Euler-Maruyama method on
 %
 % SDE is dX = (X-X^3) dt + c dW, X(0) = Xzero,
 % where c = 0.1 and Xzero = 1.
@@ -17,7 +17,7 @@ figure; hold on;
 for Xzero=Xzeros
     Xtemp = Xzero*ones(1,numPaths);
     XVars = zeros(1,L+1);
-    XVars(1) = Xzero;
+    XVars(1) = 0;
     for j = 1:L
         Xtemp = Xtemp + Dt*(Xtemp - Xtemp.^3) + c*sqrt(Dt)*randn(1,numPaths);
         XVars(j+1) = var(Xtemp);
@@ -29,7 +29,7 @@ c=4;
 for Xzero=Xzeros
     Xtemp = Xzero*ones(1,numPaths);
     XVars = zeros(1,L+1);
-    XVars(1) = Xzero;
+    XVars(1) = 0;
     for j = 1:L
         Xtemp = Xtemp + Dt*(Xtemp - Xtemp.^3) + c*sqrt(Dt)*randn(1,numPaths);
         XVars(j+1) = var(Xtemp);
