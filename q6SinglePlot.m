@@ -27,17 +27,17 @@ for Xzero=Xzeros
         Xtemp = Xtemp + Dt*(Xtemp - Xtemp^3) + c*Xtemp*Winc;
         Xem(j) = Xtemp;
     end
-    plot([0:Dt:T],[Xzero,Xem], '--', 'LineWidth', 1,'DisplayName', sprintf('X_0 = %.1f',Xzero))
+    plot(0:Dt:T,[Xzero,Xem], '--', 'LineWidth', 1,'DisplayName', sprintf('X_0 = %.1f',Xzero))
 end
-xlabel('t')
-ylabel('X','Rotation',0,'HorizontalAlignment','right')
-% title('X_0 \in [-5,5]')
-set(gca, 'Fontsize', 30)
+set(gca, 'FontSize', 28)
+xlabel('t', 'FontSize',28)
+ylabel('X','Rotation',0,'HorizontalAlignment','right', 'FontSize', 30)
+subtitle('c = 0.5', 'FontSize', 24)
 grid on
 hold off
 
-
-T = 100;
+c = 2;
+T = 10;
 N = 2^14; dt = T/N;
 dW = sqrt(dt)*randn(1,N); % Brownian increments
 R = 1; Dt = R*dt; L = N/R; % L EM steps of size Dt = R*dt
@@ -53,12 +53,11 @@ for Xzero=Xzeros
         Xtemp = Xtemp + Dt*(Xtemp - Xtemp^3) + c*Xtemp*Winc;
         Xem(j) = Xtemp;
     end
-    plot([0:Dt:T],[Xzero,Xem], '--','DisplayName', sprintf('X_0 = %.1f',Xzero))
+    plot(0:Dt:T,[Xzero,Xem], '--','DisplayName', sprintf('X_0 = %.1f',Xzero))
 end
-xlabel('t')
-ylabel('X','Rotation',0,'HorizontalAlignment','right')
-% title('X_0 \in [-5,5]')
-set(gca, 'Fontsize', 30)
-
+set(gca, 'FontSize', 28)
+xlabel('t', 'FontSize',28)
+ylabel('X','Rotation',0,'HorizontalAlignment','right', 'FontSize', 30)
+subtitle('c = 2', 'FontSize', 24)
 grid on
 hold off
